@@ -76,6 +76,16 @@ jobs:
       - name: Install Flutter dependencies
         working-directory: sdks/flutter
         run: flutter pub get
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Audit complete resolved Flutter Pub graph (OSV)
+        working-directory: sdks/flutter
+        run: |
+          flutter pub deps --json > "$RUNNER_TEMP/lingva-flutter-deps.json"
+          python -m venv "$RUNNER_TEMP/lingva-pub-audit"
+          "$RUNNER_TEMP/lingva-pub-audit/bin/python" -m pip install 'PyYAML>=6.0.3,<7'
+          "$RUNNER_TEMP/lingva-pub-audit/bin/python" ../../scripts/ci-nonjs-audit.py pub "$RUNNER_TEMP/lingva-flutter-deps.json" pubspec.lock
       - name: Analyze Flutter package
         working-directory: sdks/flutter
         run: flutter analyze
