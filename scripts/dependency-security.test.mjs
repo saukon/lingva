@@ -42,7 +42,18 @@ test('the lockfile contains no vulnerable minifier package identity or audit ign
   assert.ok(!names.some((name) => /^html-minifier-terser@\d/.test(name)));
   assert.ok(names.includes('tar@8.2.2'));
   assert.ok(names.includes('vite@8.1.7'));
+  assert.ok(names.includes('@nuxt/vite-server@4.7.0'));
+  assert.ok(names.includes('serialize-javascript@7.1.6'));
+  assert.ok(!names.some((name) => name === '@nuxt/vite-server@4.6.4' || name === 'serialize-javascript@7.1.3'));
   assert.ok(!names.some((name) => name === 'vite@8.1.5' || name === 'tar@7.5.22'));
+});
+
+test('Nuxt uses the patched Vite server and Terser serializer with normal serialization', () => {
+  assert.equal(version(from(nuxt, '@nuxt/vite-server')), '4.7.0');
+  const terser = from(nitro, '@rollup/plugin-terser');
+  assert.equal(version(from(terser, 'serialize-javascript')), '7.1.6');
+  const serialize = createRequire(terser)('serialize-javascript');
+  assert.deepEqual(JSON.parse(serialize({ text: '<tag>', count: 2 })), { text: '<tag>', count: 2 });
 });
 
 test('the installed native archive consumer retains normal archive round trips', async (t) => {

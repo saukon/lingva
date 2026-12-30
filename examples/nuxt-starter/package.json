@@ -14,8 +14,8 @@
   "dependencies": {
     "@lingva/core": "workspace:*",
     "@lingva/vue": "workspace:*",
-    "nuxt": "4.6.4",
-    "vue": "^3.5.39"
+    "nuxt": "4.7.0",
+    "vue": "^3.5.46"
   },
   "devDependencies": {
     "@babel/core": "7.29.6",
