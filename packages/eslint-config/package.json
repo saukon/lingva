@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/usausoft/lingva.git",
+    "url": "git+https://github.com/saukon/lingva.git",
     "directory": "packages/eslint-config"
   },
   "dependencies": {

@@ -11,7 +11,7 @@ function proof() {
       event: 'workflow_dispatch',
       status: 'completed',
       conclusion: 'success',
-      head_repository: { full_name: 'usausoft/lingva' },
+      head_repository: { full_name: 'saukon/lingva' },
       head_branch: 'main',
       head_sha: 'a'.repeat(40),
     },
@@ -30,7 +30,7 @@ function proof() {
 
 test('prepared publication requires complete maintained-branch native proof from this repository', () => {
   const { run, jobs } = proof();
-  assert.doesNotThrow(() => validatePreparedProof(run, jobs, 'usausoft/lingva'));
+  assert.doesNotThrow(() => validatePreparedProof(run, jobs, 'saukon/lingva'));
   for (const change of [
     { status: 'in_progress' },
     { conclusion: 'failure' },
@@ -38,14 +38,14 @@ test('prepared publication requires complete maintained-branch native proof from
     { head_branch: 'unreviewed' },
     { head_repository: { full_name: 'other/lingva' } },
   ]) {
-    assert.throws(() => validatePreparedProof({ ...run, ...change }, jobs, 'usausoft/lingva'));
+    assert.throws(() => validatePreparedProof({ ...run, ...change }, jobs, 'saukon/lingva'));
   }
-  assert.throws(() => validatePreparedProof(run, jobs.slice(1), 'usausoft/lingva'));
+  assert.throws(() => validatePreparedProof(run, jobs.slice(1), 'saukon/lingva'));
   assert.throws(() =>
     validatePreparedProof(
       run,
       jobs.map((job, index) => (index === 1 ? { ...job, conclusion: 'failure' } : job)),
-      'usausoft/lingva'
+      'saukon/lingva'
     )
   );
 });

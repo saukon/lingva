@@ -15,7 +15,7 @@ A maintainer must create and submit the credential themselves:
    `@lingva/docusaurus`, `@lingva/electron`, `@lingva/node`, and `@lingva/cli`.
    Grant no organization-management permission. Enable publish-time 2FA bypass for
    unattended CI; keep account and package 2FA settings unchanged.
-2. Paste the token directly into GitHub → usausoft/lingva → Settings → Environments
+2. Paste the token directly into GitHub → saukon/lingva → Settings → Environments
    → Production → Environment secrets as `NPM_RELEASE_TOKEN`. Do not send it to an
    assistant or commit it. Credentials appear only in authentication/publication
    step environments, after quality and native gates.

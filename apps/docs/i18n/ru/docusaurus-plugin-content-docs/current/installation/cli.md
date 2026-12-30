@@ -14,18 +14,18 @@ sidebar_position: 10
 
 Установите CLI **0.1.10** из реестра пакетов или скачайте готовый архив.
 [npm](https://www.npmjs.com/package/@lingva/cli/v/0.1.10) · [PyPI](https://pypi.org/project/lingva-cli/0.1.10/) ·
-[Загрузки на GitHub](https://github.com/usausoft/lingva/releases/tag/cli/v0.1.10) ·
-[SHA256SUMS](https://github.com/usausoft/lingva/releases/download/cli/v0.1.10/SHA256SUMS)
+[Загрузки на GitHub](https://github.com/saukon/lingva/releases/tag/cli/v0.1.10) ·
+[SHA256SUMS](https://github.com/saukon/lingva/releases/download/cli/v0.1.10/SHA256SUMS)
 
 ### Homebrew (macOS и Linux) {#homebrew-macos-and-linux}
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 lingva --version
 lingva --help
 ```
 
-[Публичный tap](https://github.com/usausoft/homebrew-tap) устанавливает тот же движок
+[Публичный tap](https://github.com/saukon/homebrew-tap) устанавливает тот же движок
 Rust, включая бинарный файл для Apple Silicon. Для обновления выполните
 `brew update && brew upgrade lingva`, затем проверьте версию через
 `lingva --version`. Для удаления используйте `brew uninstall lingva`.

@@ -46,7 +46,7 @@ next)` signature and defaults to detecting the first Accept-Language tag, withou
 quality-weight negotiation or supported-locale validation. Supply a custom locale
 detector when those are required. Other server
 frameworks need a wrapper. Supply `detectLocale` to use a validated session
-locale. See the [Node package reference](https://github.com/usausoft/lingva/blob/dev/packages/node/README.md)
+locale. See the [Node package reference](https://github.com/saukon/lingva/blob/dev/packages/node/README.md)
 for a full middleware example.
 
 `createLingvaNodeFileLoader` returns a filesystem reader for local JSON delivery

@@ -1,13 +1,13 @@
 # Homebrew distribution maintenance
 
-Public tap: https://github.com/usausoft/homebrew-tap.
+Public tap: https://github.com/saukon/homebrew-tap.
 
 An unsubmitted official-cask candidate and its eligibility blockers are recorded
 in [cask submission readiness](./cask/README.md). The public custom tap is not an
 official Homebrew listing; it does not make the bare short name available on a
 fresh machine.
 
-Install with `brew install usausoft/tap/lingva`. The initial 0.1.3 formula uses
+Install with `brew install saukon/tap/lingva`. The initial 0.1.3 formula uses
 the original macOS/Linux release archives mirrored publicly in that tap.
 Never point a customer formula at private GitHub assets or missing npm archives.
 
@@ -40,7 +40,7 @@ asset base as its third argument:
 
 ```sh
 node scripts/render-homebrew-formula.mjs RELEASE_DIRECTORY 0.1.3 \
-  https://github.com/usausoft/homebrew-tap/releases/download/cli/v0.1.3
+  https://github.com/saukon/homebrew-tap/releases/download/cli/v0.1.3
 ```
 
 Verify existing release checksums before publishing mirrored archives; do not

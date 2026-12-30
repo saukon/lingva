@@ -40,7 +40,7 @@ neither a newly created tap nor fabricated/inflated metrics establishes eligibil
    verification results and upstream ownership disclosure.
 6. Wait for maintainer acceptance before documenting the bare install command.
 
-The existing custom tap stays usable with `brew install usausoft/tap/lingva`.
+The existing custom tap stays usable with `brew install saukon/tap/lingva`.
 This readiness work does not uninstall or replace its formula.
 
 References: [cask acceptance](https://docs.brew.sh/Acceptable-Casks),

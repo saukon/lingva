@@ -32,11 +32,11 @@ publishing {
             pom {
                 name = "Lingva for Kotlin"
                 description = "Kotlin adapter for versioned Lingva locale bundles."
-                url = "https://github.com/usausoft/lingva"
+                url = "https://github.com/saukon/lingva"
                 licenses {
                     license {
                         name = "Lingva Proprietary License"
-                        url = "https://github.com/usausoft/lingva/blob/main/LICENSE.md"
+                        url = "https://github.com/saukon/lingva/blob/main/LICENSE.md"
                         distribution = "repo"
                     }
                 }
@@ -47,9 +47,9 @@ publishing {
                     }
                 }
                 scm {
-                    connection = "scm:git:https://github.com/usausoft/lingva.git"
-                    developerConnection = "scm:git:ssh://git@github.com/usausoft/lingva.git"
-                    url = "https://github.com/usausoft/lingva"
+                    connection = "scm:git:https://github.com/saukon/lingva.git"
+                    developerConnection = "scm:git:ssh://git@github.com/saukon/lingva.git"
+                    url = "https://github.com/saukon/lingva"
                 }
             }
         }

@@ -3,8 +3,8 @@ description: Preview Flutter adapter for versioned Lingva locale bundles.
 version: 0.1.0-dev.1
 publish_to: none
 homepage: https://lingva.dev
-repository: https://github.com/usausoft/lingva/tree/main/sdks/flutter
-issue_tracker: https://github.com/usausoft/lingva/issues
+repository: https://github.com/saukon/lingva/tree/main/sdks/flutter
+issue_tracker: https://github.com/saukon/lingva/issues
 topics:
   - i18n
   - internationalization
