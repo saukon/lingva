@@ -19,8 +19,8 @@ rand = "0.9"
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
 semver = "1.0"
 serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+serde_json = "1.0.157"
 serde_yaml = "0.9"
 sha2 = "0.10"
-tiny_http = "0.12"
-url = "2.5"
+tiny_http = "0.12.2"
+url = "2.5.9"

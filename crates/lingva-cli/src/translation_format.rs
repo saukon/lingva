@@ -9,7 +9,7 @@
 
 use anyhow::{Context, Result, bail, ensure};
 use quick_xml::{
-    Reader, Writer,
+    Reader, Writer, XmlVersion,
     escape::{escape, resolve_xml_entity},
     events::{BytesDecl, BytesEnd, BytesStart, BytesText, Event},
 };
@@ -180,7 +180,12 @@ fn read_xml_entries(reader: &mut Reader<&[u8]>) -> Result<Dictionary> {
                     "The XML string element requires exactly one name attribute."
                 );
                 let key = name
-                    .decode_and_unescape_value_with(reader.decoder(), resolve_xml_entity)?
+                    .decoded_and_normalized_value_with(
+                        XmlVersion::Implicit1_0,
+                        reader.decoder(),
+                        128,
+                        resolve_xml_entity,
+                    )?
                     .into_owned();
                 let value = read_xml_string(reader)?;
                 insert_flat_string(&mut dictionary, key, value)?;

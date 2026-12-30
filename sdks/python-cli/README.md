@@ -59,7 +59,7 @@ Application imports remain `from lingva import LingvaClient`. No project data,
 credentials, or remote-state conversion is required. Old version-only binary
 caches are not trusted; the new cache includes engine version and platform.
 
-Development (from repository root):
+Development (from repository root, using Python 3.10+; runtime remains Python 3.9+):
 
 ```bash
 python -m pip install -e "sdks/python-cli[dev]"

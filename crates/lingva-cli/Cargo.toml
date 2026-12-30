@@ -38,5 +38,5 @@ tempfile = "3.23"
 fs2 = "0.4.3"
 csv = "1.4"
 pulldown-cmark = { version = "0.13", default-features = false }
-quick-xml = "0.39"
+quick-xml = "0.41.0"
 toml = { version = "1.1", features = ["serde"] }

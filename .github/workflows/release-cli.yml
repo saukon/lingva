@@ -88,7 +88,7 @@ jobs:
           Compress-Archive -Path staging/lingva.exe -DestinationPath "lingva-${{ matrix.target }}.zip"
       - uses: pnpm/action-setup@v6
         with:
-          version: 12.8.1
+          version: 12.10.0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -146,7 +146,7 @@ jobs:
           node scripts/verify-cli-recovery.mjs
       - uses: pnpm/action-setup@v6
         with:
-          version: 12.8.1
+          version: 12.10.0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
