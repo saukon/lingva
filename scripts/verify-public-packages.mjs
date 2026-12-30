@@ -11,7 +11,7 @@ import { PUBLIC_PACKAGE_DIRECTORIES, PUBLIC_PACKAGE_NAMES } from './public-packa
 import { verifyPublicBuild } from './verify-public-boundary.mjs';
 
 const PACKAGE_MANAGER_COMMAND = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
-const REPOSITORY_URL = 'git+https://github.com/usausoft/lingva.git';
+const REPOSITORY_URL = 'git+https://github.com/saukon/lingva.git';
 const REGISTRY_URL = 'https://registry.npmjs.org';
 const SDK_LICENSE_DECLARATION = 'SEE LICENSE IN LICENSE.md';
 const root = path.resolve(fileURLToPath(import.meta.url), '../../');

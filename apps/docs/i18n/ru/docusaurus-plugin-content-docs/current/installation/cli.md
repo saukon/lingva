@@ -13,12 +13,12 @@ sidebar_position: 10
 ### Homebrew (macOS и Linux) {#homebrew-macos-and-linux}
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 lingva --version
 lingva --help
 ```
 
-[Публичный tap](https://github.com/usausoft/homebrew-tap) устанавливает тот же движок Rust, включая бинарный файл для Apple Silicon. Для команд ниже нужна версия **0.1.5** или новее; после обновления проверьте её через `lingva --version`. Обновление: `brew update && brew upgrade lingva`; удаление: `brew uninstall lingva`.
+[Публичный tap](https://github.com/saukon/homebrew-tap) устанавливает тот же движок Rust, включая бинарный файл для Apple Silicon. Для команд ниже нужна версия **0.1.5** или новее; после обновления проверьте её через `lingva --version`. Обновление: `brew update && brew upgrade lingva`; удаление: `brew uninstall lingva`.
 
 Homebrew устанавливает самостоятельный клиентский CLI на Rust. Библиотеки для фреймворков и механизм npm для исполняемых конфигураций JS/TS в него не входят. Используйте переносимые конфигурации YAML/JSON. Ежедневное обновление tap отслеживает новые стабильные версии npm CLI только после появления публичных архивов и контрольных сумм; оно никогда не понижает исходную версию. Начальные архивы 0.1.3 доступны публично в tap без изменений относительно исходного релиза GitHub. Для установки не нужны учётные данные частного GitHub.
 
