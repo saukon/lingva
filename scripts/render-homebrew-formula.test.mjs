@@ -58,7 +58,7 @@ test('renders a complete Homebrew formula from release checksums', async () => {
       assert.match(formula, new RegExp(String(index + 1).repeat(64), 'u'));
     }
     assert.doesNotMatch(formula, /@[A-Z0-9_]+@/u);
-    const base = 'https://github.com/usausoft/homebrew-tap/releases/download/cli/v0.1.2';
+    const base = 'https://github.com/saukon/homebrew-tap/releases/download/cli/v0.1.2';
     const mirrored = spawnSync(
       process.execPath,
       ['scripts/render-homebrew-formula.mjs', releaseDirectory, '0.1.2', base],

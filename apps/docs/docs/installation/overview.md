@@ -17,7 +17,7 @@ Install the standalone CLI once. It contains its own runtime; Node.js and
 Python are not required. On macOS/Linux, use the public Homebrew tap:
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 lingva --version
 ```
 

@@ -17,12 +17,12 @@ surface. Check `lingva --version` and `lingva <command> --help`.
 ### Homebrew (macOS and Linux) {#homebrew-macos-and-linux}
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 lingva --version
 lingva --help
 ```
 
-The [public tap](https://github.com/usausoft/homebrew-tap) installs the same Rust
+The [public tap](https://github.com/saukon/homebrew-tap) installs the same Rust
 engine, including an Apple Silicon binary. The commands below require **0.1.5**
 or newer; use `lingva --version` to verify after upgrading.
 Update with `brew update && brew upgrade lingva`;

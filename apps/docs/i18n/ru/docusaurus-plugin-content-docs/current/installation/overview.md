@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 репозиторий Homebrew:
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 lingva --version
 ```
 
