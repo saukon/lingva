@@ -15,8 +15,8 @@ Start with **Remote**, Lingva's recommended delivery mode. Create an account and
 
 Lingva CLI **0.1.10** is available through the package registries and as native archives.
 [npm](https://www.npmjs.com/package/@lingva/cli/v/0.1.10) · [PyPI](https://pypi.org/project/lingva-cli/0.1.10/) ·
-[GitHub downloads](https://github.com/usausoft/lingva/releases/tag/cli/v0.1.10) ·
-[SHA256SUMS](https://github.com/usausoft/lingva/releases/download/cli/v0.1.10/SHA256SUMS)
+[GitHub downloads](https://github.com/saukon/lingva/releases/tag/cli/v0.1.10) ·
+[SHA256SUMS](https://github.com/saukon/lingva/releases/download/cli/v0.1.10/SHA256SUMS)
 
 Install the standalone CLI using one of the methods below. It includes its own
 runtime.
@@ -24,10 +24,10 @@ runtime.
 ### Homebrew (macOS and Linux) {#homebrew}
 
 The tap provides a prebuilt Lingva CLI binary for macOS and Linux.
-[Homebrew tap](https://github.com/usausoft/homebrew-tap)
+[Homebrew tap](https://github.com/saukon/homebrew-tap)
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 ```
 
 ### Cargo {#cargo}
@@ -162,7 +162,7 @@ Select your SDK instead of `vanilla`. Local JavaScript setup generates `.lingva/
 | `@lingva/docusaurus` | Thin adapter over the JS runtime                                      | Docusaurus sites and docs portals                     |
 | `@lingva/electron`   | Thin adapter over the JS runtime                                      | Electron preload and renderer surfaces                |
 | `lingva-sdk`         | Python translation runtime (runtime-only since 0.1.5)                 | Python backends, workers, and applications            |
-| `lingva-cli`         | Separate installer for the Rust customer CLI (0.1.10)                  | Python developer tooling and CI                       |
+| `lingva-cli`         | Separate installer for the Rust customer CLI (0.1.10)                 | Python developer tooling and CI                       |
 
 ## Recommended Flow {#recommended-flow}
 

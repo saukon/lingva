@@ -15,8 +15,8 @@ import TabItem from '@theme/TabItem';
 
 Lingva CLI **0.1.10** доступен в реестрах пакетов и в виде готовых архивов.
 [npm](https://www.npmjs.com/package/@lingva/cli/v/0.1.10) · [PyPI](https://pypi.org/project/lingva-cli/0.1.10/) ·
-[Загрузки на GitHub](https://github.com/usausoft/lingva/releases/tag/cli/v0.1.10) ·
-[SHA256SUMS](https://github.com/usausoft/lingva/releases/download/cli/v0.1.10/SHA256SUMS)
+[Загрузки на GitHub](https://github.com/saukon/lingva/releases/tag/cli/v0.1.10) ·
+[SHA256SUMS](https://github.com/saukon/lingva/releases/download/cli/v0.1.10/SHA256SUMS)
 
 Установите самостоятельный CLI одним из способов ниже. Он включает собственную
 среду выполнения.
@@ -24,10 +24,10 @@ Lingva CLI **0.1.10** доступен в реестрах пакетов и в 
 ### Homebrew (macOS и Linux) {#homebrew}
 
 Homebrew устанавливает готовый двоичный файл Lingva CLI для macOS или Linux.
-[Репозиторий Homebrew](https://github.com/usausoft/homebrew-tap)
+[Репозиторий Homebrew](https://github.com/saukon/homebrew-tap)
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 ```
 
 ### Cargo {#cargo}
@@ -165,7 +165,7 @@ lingva check
 | `@lingva/docusaurus` | Тонкий адаптер над средой выполнения JS                                            | Сайты Docusaurus и порталы документации                                  |
 | `@lingva/electron`   | Тонкий адаптер над средой выполнения JS                                            | Скрипты preload и интерфейсы renderer в Electron                         |
 | `lingva-sdk`         | Среда выполнения переводов Python (без CLI начиная с 0.1.5)                        | Серверные приложения, фоновые задачи и приложения Python                 |
-| `lingva-cli`         | Отдельный установщик клиентского CLI на Rust (0.1.10)                               | Инструменты разработки Python и CI                                       |
+| `lingva-cli`         | Отдельный установщик клиентского CLI на Rust (0.1.10)                              | Инструменты разработки Python и CI                                       |
 
 ## Рекомендуемый процесс {#recommended-flow}
 

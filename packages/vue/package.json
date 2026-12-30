@@ -12,11 +12,11 @@
   "homepage": "https://lingva.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/usausoft/lingva.git",
+    "url": "git+https://github.com/saukon/lingva.git",
     "directory": "packages/vue"
   },
   "bugs": {
-    "url": "https://github.com/usausoft/lingva/issues"
+    "url": "https://github.com/saukon/lingva/issues"
   },
   "keywords": [
     "i18n",

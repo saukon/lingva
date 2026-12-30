@@ -3,7 +3,7 @@
 Install the standalone customer CLI on macOS or Linux:
 
 ```sh
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 lingva --version
 lingva --help
 ```
@@ -21,6 +21,6 @@ the formula or copies unrelated source. A failed update leaves the
 existing formula unchanged. Maintainers can run **Update Lingva formula** manually
 after a CLI release. No private-repository token or paid macOS CI runner is needed.
 
-Source of truth for updater files: `usausoft/lingva`, under `packaging/homebrew`,
+Source of truth for updater files: `saukon/lingva`, under `packaging/homebrew`,
 `scripts/{render-homebrew-formula,update-homebrew-tap}.mjs`, and
 `packages/cli/checksums.mjs`. Keep those files synchronized when changing updater behavior.

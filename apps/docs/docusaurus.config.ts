@@ -17,7 +17,7 @@ const config: Config = {
 
   url: docsSiteUrl,
   baseUrl: docsBaseUrl,
-  organizationName: 'usausoft',
+  organizationName: 'saukon',
   projectName: 'lingva',
 
   onBrokenLinks: 'throw',
@@ -35,7 +35,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           editLocalizedFiles: true,
-          editUrl: 'https://github.com/usausoft/lingva/edit/main/apps/docs/',
+          editUrl: 'https://github.com/saukon/lingva/edit/main/apps/docs/',
           routeBasePath: '/',
         },
         theme: {

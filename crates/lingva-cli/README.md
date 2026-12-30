@@ -32,7 +32,7 @@ cargo install lingva
 macOS/Linux customers can install the checksummed engine without Rust:
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 lingva --version
 ```
 

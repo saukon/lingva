@@ -17,18 +17,18 @@ CLI `0.1.10` supports translation file declarations and includes
 
 Install CLI **0.1.10** from a package registry or download a native archive.
 [npm](https://www.npmjs.com/package/@lingva/cli/v/0.1.10) · [PyPI](https://pypi.org/project/lingva-cli/0.1.10/) ·
-[GitHub downloads](https://github.com/usausoft/lingva/releases/tag/cli/v0.1.10) ·
-[SHA256SUMS](https://github.com/usausoft/lingva/releases/download/cli/v0.1.10/SHA256SUMS)
+[GitHub downloads](https://github.com/saukon/lingva/releases/tag/cli/v0.1.10) ·
+[SHA256SUMS](https://github.com/saukon/lingva/releases/download/cli/v0.1.10/SHA256SUMS)
 
 ### Homebrew (macOS and Linux) {#homebrew-macos-and-linux}
 
 ```bash
-brew install usausoft/tap/lingva
+brew install saukon/tap/lingva
 lingva --version
 lingva --help
 ```
 
-The [public tap](https://github.com/usausoft/homebrew-tap) installs the same Rust
+The [public tap](https://github.com/saukon/homebrew-tap) installs the same Rust
 engine, including an Apple Silicon binary. Check the installed version with
 `lingva --version` after upgrading. Update with `brew update && brew upgrade lingva`.
 Remove it with `brew uninstall lingva`.
