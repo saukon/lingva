@@ -25,7 +25,7 @@ the CLI pin against the Rust crate version.
 
 ```bash
 python -m pip install lingva-sdk
-python -m pip install "lingva-sdk[http]"   # adds httpx for async delivery
+python -m pip install "lingva-sdk[http]"   # adds httpx for async delivery (Python 3.10+)
 python -m pip install lingva-cli          # separate Rust CLI launcher
 ```
 
@@ -41,6 +41,7 @@ The older SDK's uninstall step can remove its former `lingva` console script;
 installing the CLI last restores the new owner. Translation files, portable
 configuration, credentials, and remote state require no data migration.
 
+Development tests require Python 3.10+; the SDK runtime continues to support Python 3.9+.
 For development from the monorepo root, use `python -m pip install -e
 "sdks/python[dev]"` for the runtime and `python -m pip install -e
 "sdks/python-cli[dev]"` for the separate CLI adapter.
@@ -206,6 +207,8 @@ client = LingvaClient.from_file("artifacts/en.bundle.json")
 ```
 
 ### Load from CDN (async)
+
+Async HTTP delivery and the `[http]` extra require Python 3.10+ for a supported secure AnyIO release. Local and synchronous HTTP delivery remain supported on Python 3.9+.
 
 ```python
 import asyncio

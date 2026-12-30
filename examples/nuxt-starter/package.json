@@ -14,14 +14,15 @@
   "dependencies": {
     "@lingva/core": "workspace:*",
     "@lingva/vue": "workspace:*",
-    "nuxt": "4.5.2",
-    "vue": "^3.5.39"
+    "nuxt": "4.7.0",
+    "vue": "^3.5.46"
   },
   "devDependencies": {
     "@babel/core": "7.29.6",
     "@lingva/cli": "workspace:*",
     "@lingva/eslint-config": "workspace:*",
     "eslint": "^9.39.2",
+    "html-minifier-terser": "file:../../tooling/html-minifier-bridge",
     "rolldown": "1.2.1",
     "typescript": "^5.9.3"
   }

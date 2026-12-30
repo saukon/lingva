@@ -1,4 +1,9 @@
 import json
+from types import SimpleNamespace
+
+import pytest
+
+from lingva import _delivery
 
 from lingva._delivery import (
     API_KEY_HEADER,
@@ -74,3 +79,10 @@ def test_sync_delivery_sends_project_api_key(monkeypatch):
         "schemaVersion": 1
     }
     assert captured["headers"][API_KEY_HEADER] == "secret"
+
+
+@pytest.mark.asyncio
+async def test_async_delivery_rejects_python39_before_network(monkeypatch):
+    monkeypatch.setattr(_delivery, "sys", SimpleNamespace(version_info=(3, 9)))
+    with pytest.raises(RuntimeError, match=r"Python 3.10\+"):
+        await _delivery.load_bundle_from_url_async("https://example.invalid")

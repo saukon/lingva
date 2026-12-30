@@ -1,0 +1,13 @@
+{
+  "name": "@lingva-internal/html-minifier-bridge",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Build-only CommonJS bridge to maintained SWC HTML parser and minifier",
+  "main": "index.cjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@swc/html": "1.16.32"
+  }
+}
