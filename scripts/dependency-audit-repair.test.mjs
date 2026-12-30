@@ -62,7 +62,7 @@ test('the entire resolved graph excludes affected glob/minimatch/forge releases'
       if (!match) continue;
       const major = Number(match[2].split('.')[0]);
       if (match[1] === 'glob' && major >= 9) {
-        assert.equal(match[2], '14.0.6');
+        assert.equal(match[2], '14.0.9');
         checked++;
       }
       if (match[1] === 'minimatch' && major >= 7) {
@@ -75,14 +75,14 @@ test('the entire resolved graph excludes affected glob/minimatch/forge releases'
       }
     }
   assert.ok(checked >= 3);
-  assert.equal(version(nuxt), '4.6.4');
+  assert.equal(version(nuxt), '4.7.0');
 });
 
 for (const [i, manifest] of globPaths.entries())
   test(`installed glob consumer${i} retains Promise and sync matching`, async (t) => {
     const dir = fixture(t),
       api = loaded(manifest);
-    assert.equal(version(manifest), '14.0.6');
+    assert.equal(version(manifest), '14.0.9');
     const opts = { cwd: dir, dot: true, nodir: true, mark: true, ignore: '**/node_modules/**/*' };
     const expected = ['.hidden.ts', 'src/deep/two.ts', 'src/one.ts'];
     assert.deepEqual((await api.glob('**/*.ts', opts)).sort(), expected);
