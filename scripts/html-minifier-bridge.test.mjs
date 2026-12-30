@@ -84,7 +84,8 @@ test('SSR-sensitive content remains semantically identical', async () => {
   const html =
     '<!doctype html><html><head><title>Fixture</title></head><body><main class="x  y " data-label=" &amp; "><!--$--><span>  one   two </span><!--/$--><pre> a   b </pre><script type="application/json">{"label":" &amp; "}</script><script>const label = "a  b";</script><style>.x::before{content:"a  b"}</style></main></body></html>';
   const stripParents = (node) => {
-    const { parentNode, childNodes, content, ...data } = node;
+    const { childNodes, content, ...data } = node;
+    delete data.parentNode;
     return {
       ...data,
       ...(childNodes ? { childNodes: childNodes.map(stripParents) } : {}),
