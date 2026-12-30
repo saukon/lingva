@@ -35,6 +35,14 @@ jobs:
           gradle-version: 8.14.3
       - name: Test Kotlin package
         run: gradle -p sdks/kotlin test publishToMavenLocal
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Audit resolved Kotlin dependencies (OSV)
+        run: |
+          gradle -p sdks/kotlin --console=plain --quiet dependencies --configuration testRuntimeClasspath > "$RUNNER_TEMP/lingva-kotlin-runtime.txt"
+          gradle -p sdks/kotlin --console=plain --quiet buildEnvironment > "$RUNNER_TEMP/lingva-kotlin-build.txt"
+          python scripts/ci-nonjs-audit.py maven "$RUNNER_TEMP/lingva-kotlin-runtime.txt" "$RUNNER_TEMP/lingva-kotlin-build.txt"
 
   python:
     name: Python SDK
@@ -45,12 +53,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install dev dependencies
-        working-directory: sdks/python
-        run: pip install -e ".[dev]"
+      - name: Install and audit isolated Python SDK test dependencies (OSV)
+        run: |
+          python -m venv --upgrade-deps "$RUNNER_TEMP/lingva-python-sdk"
+          "$RUNNER_TEMP/lingva-python-sdk/bin/python" -m pip install -e 'sdks/python[dev]'
+          "$RUNNER_TEMP/lingva-python-sdk/bin/python" scripts/ci-nonjs-audit.py python
       - name: Test Python SDK
         working-directory: sdks/python
-        run: python -m pytest -v
+        run: '"$RUNNER_TEMP/lingva-python-sdk/bin/python" -m pytest -v'
 
   flutter:
     name: Flutter preview

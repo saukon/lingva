@@ -16,7 +16,7 @@
     "@lingva/svelte": "workspace:*",
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
     "svelte": "^5.57.0",
-    "vite": "8.1.5"
+    "vite": "8.1.7"
   },
   "devDependencies": {
     "@lingva/cli": "workspace:*",
