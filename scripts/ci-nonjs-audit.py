@@ -65,6 +65,39 @@ def maven_packages(paths):
     return packages
 
 
+def pub_packages(graph_path, lock_path):
+    # PyYAML is installed only in the isolated Flutter CI audit environment.
+    import yaml
+    graph = json.loads(Path(graph_path).read_text())
+    lock = yaml.safe_load(Path(lock_path).read_text())["packages"]
+    nodes = graph["packages"]
+    by_name = {node["name"]: node for node in nodes}
+    root = graph["root"]
+    if (root != "lingva_flutter" or len(by_name) != len(nodes)
+            or by_name[root]["source"] != "root" or by_name[root]["kind"] != "root"
+            or set(by_name) - {root} != set(lock)):
+        raise ValueError("Incomplete or inconsistent Pub graph/lock inventory")
+    packages = set()
+    sdk_packages = 0
+    for name, node in by_name.items():
+        if not set(node["dependencies"]) <= set(by_name):
+            raise ValueError("Pub graph references an unresolved dependency")
+        if name == root:
+            continue
+        entry = lock[name]
+        if node["source"] != entry["source"] or node["version"] != entry["version"]:
+            raise ValueError("Pub graph and lock disagree on dependency source/version")
+        if entry["source"] == "sdk" and entry["description"] in {"flutter", "dart"}:
+            sdk_packages += 1
+            continue
+        if (entry["source"] != "hosted" or entry["description"]["url"] != "https://pub.dev"
+                or entry["description"]["name"] != name):
+            raise ValueError("Non-public Pub source; refusing to transmit its metadata")
+        packages.add(("Pub", name, node["version"]))
+    print(f"Pub graph: {len(packages)} hosted versions; {sdk_packages} SDK packages excluded from Pub advisories")
+    return packages
+
+
 def fetch(queries):
     # Send only ecosystem, public package name and resolved version.
     request = urllib.request.Request(
@@ -102,7 +135,7 @@ def audit(packages, request=fetch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("ecosystem", choices=["cargo", "python", "maven"])
+    parser.add_argument("ecosystem", choices=["cargo", "python", "maven", "pub"])
     parser.add_argument("paths", nargs="*")
     args = parser.parse_args()
     try:
@@ -112,8 +145,10 @@ def main():
             packages = python_packages()
         elif args.ecosystem == "maven" and args.paths:
             packages = maven_packages(args.paths)
+        elif args.ecosystem == "pub" and len(args.paths) == 2:
+            packages = pub_packages(*args.paths)
         else:
-            raise ValueError("Expected cargo lock path, no Python paths, or Maven graph files")
+            raise ValueError("Expected Cargo lock, no Python paths, Maven graphs, or Pub graph and lock")
         findings, warnings = audit(packages)
     except Exception as exc:
         print(f"SDK dependency audit unavailable: {type(exc).__name__}: {exc}", file=sys.stderr)

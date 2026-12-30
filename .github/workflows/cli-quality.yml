@@ -62,7 +62,10 @@ jobs:
         with:
           python-version: '3.11'
       - name: Validate SDK dependency audit behavior
-        run: python scripts/ci-nonjs-audit-test.py
+        run: |
+          python -m venv "$RUNNER_TEMP/lingva-audit-test"
+          "$RUNNER_TEMP/lingva-audit-test/bin/python" -m pip install 'PyYAML>=6.0.3,<7'
+          "$RUNNER_TEMP/lingva-audit-test/bin/python" scripts/ci-nonjs-audit-test.py
       - name: Audit locked Rust dependencies (OSV)
         run: python scripts/ci-nonjs-audit.py cargo Cargo.lock
       - name: Install and audit isolated Python CLI test dependencies (OSV)
