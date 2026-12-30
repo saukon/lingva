@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -45,7 +46,12 @@ def load_bundle_from_url_sync(url: str, *, api_key: str | None = None) -> dict[s
 
 
 async def load_bundle_from_url_async(url: str, *, api_key: str | None = None) -> dict[str, Any]:
-    """Fetch a locale bundle over HTTP using httpx (async)."""
+    """Fetch a locale bundle over HTTP using httpx (async, Python 3.10+)."""
+    if sys.version_info < (3, 10):
+        raise RuntimeError(
+            "Async HTTP delivery requires Python 3.10+ and 'lingva-sdk[http]'. "
+            "Use synchronous delivery or upgrade Python."
+        )
     try:
         import httpx
     except ImportError as exc:

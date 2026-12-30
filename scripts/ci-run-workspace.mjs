@@ -18,7 +18,9 @@ function run(args) {
 }
 if (files.length) run(['exec', 'prettier', '--check', '--ignore-unknown', '--', ...files]);
 if (process.env.CI_REPO_CHECKS === 'true') {
+  // Check the production graph and the full developer/build dependency graph.
   run(['audit:prod']);
+  run(['audit:all']);
   run(['test:dependency-security']);
   run(['lint:repo']);
   run(['test:cli-release']);

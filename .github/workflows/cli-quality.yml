@@ -40,7 +40,7 @@ jobs:
         run: cargo package --locked --package lingva
       - uses: pnpm/action-setup@v6
         with:
-          version: 12.8.1
+          version: 12.10.0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -61,5 +61,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -e 'sdks/python-cli[dev]'
-      - run: python -m pytest sdks/python-cli/tests --cov=lingva_cli --cov-branch --cov-fail-under=100 --cov-report=term-missing
+      - name: Validate SDK dependency audit behavior
+        run: python scripts/ci-nonjs-audit-test.py
+      - name: Audit locked Rust dependencies (OSV)
+        run: python scripts/ci-nonjs-audit.py cargo Cargo.lock
+      - name: Install and audit isolated Python CLI test dependencies (OSV)
+        run: |
+          python -m venv --upgrade-deps "$RUNNER_TEMP/lingva-python-cli"
+          "$RUNNER_TEMP/lingva-python-cli/bin/python" -m pip install -e 'sdks/python-cli[dev]'
+          "$RUNNER_TEMP/lingva-python-cli/bin/python" scripts/ci-nonjs-audit.py python
+      - run: '"$RUNNER_TEMP/lingva-python-cli/bin/python" -m pytest sdks/python-cli/tests --cov=lingva_cli --cov-branch --cov-fail-under=100 --cov-report=term-missing'

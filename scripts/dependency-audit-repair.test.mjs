@@ -66,11 +66,11 @@ test('the entire resolved graph excludes affected glob/minimatch/forge releases'
         checked++;
       }
       if (match[1] === 'minimatch' && major >= 7) {
-        assert.equal(match[2], '11.0.10');
+        assert.equal(match[2], '11.0.30');
         checked++;
       }
       if (match[1] === 'node-forge') {
-        assert.equal(match[2], '1.4.4');
+        assert.equal(match[2], '1.5.0');
         checked++;
       }
     }
@@ -186,7 +186,7 @@ test('installed matcher retains TypeScript and Vue attribute matching forms', ()
   for (const parent of [estree, vue]) {
     const manifest = from(parent, 'minimatch'),
       api = loaded(manifest);
-    assert.equal(version(manifest), '11.0.10');
+    assert.equal(version(manifest), '11.0.30');
     assert.equal(api.minimatch('.config.ts', '*.ts', { dot: true }), true);
     assert.equal(api.minimatch('data-testid', 'data-*'), true);
     assert.equal(api.minimatch('aria-label', 'data-*'), false);
@@ -205,7 +205,7 @@ test('malformed PEM parsing is bounded in an isolated child', () => {
 
 test('the fixed forge keeps valid RSA signatures and rejects nested DigestInfo extras', () => {
   const forge = loaded(forgePath);
-  assert.equal(version(forgePath), '1.4.4');
+  assert.equal(version(forgePath), '1.5.0');
   const keys = generateKeyPairSync('rsa', { modulusLength: 2048 });
   const privateKey = forge.pki.privateKeyFromPem(keys.privateKey.export({ type: 'pkcs1', format: 'pem' }));
   const publicKey = forge.pki.publicKeyFromPem(keys.publicKey.export({ type: 'spki', format: 'pem' }));
@@ -233,5 +233,5 @@ test('retiring forge mitigation adds no advisory exceptions and preserves deepme
   const config = parse(readFileSync(at('pnpm-workspace.yaml'), 'utf8'));
   assert.equal(config.patchedDependencies['node-forge@1.4.0'], undefined);
   assert.equal(config.patchedDependencies['deepmerge@4.3.1'], 'patches/deepmerge@4.3.1.patch');
-  assert.deepEqual(config.auditConfig.ignoreGhsas, ['GHSA-vfj7-8cjw-p6xm', 'GHSA-gcqx-w48m-w2h4']);
+  assert.deepEqual(config.auditConfig?.ignoreGhsas ?? [], []);
 });

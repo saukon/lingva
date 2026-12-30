@@ -15,7 +15,7 @@ const entrypoints = [
   ['UMD', browser.deepmerge],
 ];
 
-it('limits the deepmerge advisory exception to the patched version across the entire lockfile graph', () => {
+it('retains the defense-in-depth deepmerge patch across the entire lockfile graph', () => {
   const graphs = parseAllDocuments(readFileSync(new URL('../pnpm-lock.yaml', import.meta.url), 'utf8'))
     .map((document) => {
       assert.deepEqual(document.errors, []);

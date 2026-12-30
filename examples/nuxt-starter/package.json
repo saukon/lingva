@@ -20,6 +20,7 @@
   "devDependencies": {
     "@babel/core": "7.29.6",
     "@lingva/cli": "workspace:*",
+    "html-minifier-terser": "file:../../tooling/html-minifier-bridge",
     "@lingva/eslint-config": "workspace:*",
     "eslint": "^9.39.2",
     "rolldown": "1.2.1",

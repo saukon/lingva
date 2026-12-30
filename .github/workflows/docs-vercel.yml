@@ -19,7 +19,7 @@ concurrency:
 env:
   CI: true
   NODE_VERSION: 24
-  PNPM_VERSION: 12.8.1
+  PNPM_VERSION: 12.10.0
 
 jobs:
   deploy:

@@ -4,7 +4,7 @@ Lingva consumer SDKs, standalone CLI, examples, and public documentation. This i
 
 ## Development
 
-Use Node.js 24 and pnpm 12.8.1. Run `pnpm install --frozen-lockfile`, `pnpm build:packages`, and `pnpm verify:packages`. Run `pnpm dev:consumer` for the autonomous Next.js starter or `pnpm dev:docs` for public documentation.
+Use Node.js 24.15.0 or newer in the 24.x line and pnpm 12.10.0 (required by the current Angular/Nuxt tools). pnpm 12 ships a native executable; if an older Corepack shim cannot locate it, run the pinned tool directly with `npm exec --package=pnpm@12.10.0 -- pnpm <command>`. Keep the tool version aligned with `packageManager` and CI. Run `pnpm install --frozen-lockfile`, `pnpm build:packages`, and `pnpm verify:packages`. Run `pnpm dev:consumer` for the autonomous Next.js starter or `pnpm dev:docs` for public documentation.
 
 The standalone Rust engine owns customer command behavior. Run `cargo test --workspace --locked` and `pnpm verify:cli-adapters`. npm and Python adapters install its checksummed binary.
 

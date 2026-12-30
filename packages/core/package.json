@@ -47,7 +47,7 @@
     "typescript"
   ],
   "author": "Yury Saukou <yury.saukou@gmail.com>",
-  "packageManager": "pnpm@12.8.1",
+  "packageManager": "pnpm@12.10.0",
   "devDependencies": {
     "@types/node": "^25.1.0",
     "@lingva/typescript-config": "workspace:*",
@@ -55,7 +55,7 @@
     "prettier": "^3.8.1",
     "tsdown": "^0.21.0",
     "typescript": "^5.9.3",
-    "vite": "8.0.16",
+    "vite": "8.1.7",
     "vitest": "^4.0.18"
   }
 }
